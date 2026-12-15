@@ -48,13 +48,13 @@ main{max-width:980px;margin:0 auto;padding:15px 14px 90px}.panel,.session,.mini,
 </section>
 <section id="view-progress" class="hide">
 <div class="panel section"><div class="eyebrow">Aprilziel</div><h2>FTP +10 %</h2><p class="muted">Ambitionierter Orientierungswert. Dein erster FTP-Test legt den Ausgangswert fest. Hier kannst du weitere Tests und Fortschritte eintragen.</p><div class="statsgrid"><div class="mini"><small>Start-FTP</small><strong id="firstFTP">–</strong></div><div class="mini"><small>Aktuelle Veränderung</small><strong id="ftpGain">–</strong></div></div></div>
-<div class="panel section"><h3>FTP-Test eintragen</h3><div class="ftpentry"><label>Testdatum<input type="date" id="ftpDate"></label><label>FTP (Watt)<input type="number" id="ftpValue" min="50" max="600" step="1" placeholder="z. B. 220"></label><button class="primary" id="ftpAdd">Speichern</button></div><p class="hint">Nutze für den ersten und letzten Test möglichst das gleiche Zwift-Testprotokoll. Trage anschließend den von Zwift ermittelten FTP-Wert ein.</p><div id="ftpChart"></div><div id="ftpHistory"></div></div>
+<div class="panel section"><h3>FTP-Test eintragen</h3><div class="info"><b>Idealer Testtermin: 29. oder 30. Dezember 2026.</b> Trägst du das Testergebnis mit diesem Datum ein, wird die Einheit am Montag, 4. Januar, automatisch zu einem lockeren Einstieg mit <b>2 × 8 Minuten bei 88 % FTP</b>. Falls du erst am 4. Januar testest, bleibt dort der Zwift-Ramp-Test stehen. Den 3. Januar halten wir nach Möglichkeit als Ruhetag frei.</div><div class="ftpentry"><label>Testdatum<input type="date" id="ftpDate"></label><label>FTP (Watt)<input type="number" id="ftpValue" min="50" max="600" step="1" placeholder="z. B. 220"></label><button class="primary" id="ftpAdd">Speichern</button></div><p class="hint">Nutze für den ersten und letzten Test möglichst das gleiche Zwift-Testprotokoll. Trage anschließend den von Zwift ermittelten FTP-Wert ein.</p><div id="ftpChart"></div><div id="ftpHistory"></div></div>
 <div class="panel section"><h3>Kraftentwicklung</h3><p class="muted">In den Kraft-Einheiten kannst du verwendete Gewichte und Wiederholungen protokollieren. Beim nächsten Training siehst du deine letzte Eingabe als Vergleich.</p><div id="strengthStats"></div></div>
 </section>
 <section id="view-settings" class="hide">
 <div class="panel section">
 <div class="eyebrow">Deine Werte</div><h2>FTP einstellen</h2>
-<p class="muted">Solange du noch keinen FTP-Test absolviert hast, zeigt die App nur Prozentwerte. Sobald du deine FTP einträgst, erscheinen individuelle Wattvorgaben.</p>
+<p class="muted">Solange du noch keinen FTP-Test absolviert hast, zeigt die App nur Prozentwerte. Sobald du deine FTP einträgst, erscheinen individuelle Wattvorgaben.</p><div class="info">Teste bevorzugt am <b>29./30.12.2026</b>, wenn du vollständig erholt bist. Trage unter „Fortschritt“ das echte Testdatum und den FTP-Wert ein. Dadurch startet Woche 1 am 04.01. mit einem strukturierten Einstieg statt einem zweiten FTP-Test. Alternativ bleibt der Test am 04.01. geplant.</div>
 <div class="settingsrow"><label for="ftpInput">Aktuelle FTP (Watt)</label><input id="ftpInput" type="number" min="50" max="600" step="1" placeholder="Nach dem ersten Test eintragen"></div>
 <div class="settingsrow" style="margin-top:12px"><label for="ftpStartInput">Referenz-FTP Januar (Watt)</label><input id="ftpStartInput" type="number" min="50" max="600" step="1" placeholder="Anfangswert"></div>
 <p class="small muted">Änderungen werden auf diesem Gerät gespeichert. Die Trainingswattzahlen und Zwift-Downloads aktualisieren sich automatisch.</p>
@@ -95,6 +95,8 @@ var state=load("state",{ftp:0,ftpStart:0,history:[],logs:{}});
 if(!state||typeof state!=="object")state={ftp:0,ftpStart:0,history:[],logs:{}};
 state.logs=state.logs&&typeof state.logs==="object"?state.logs:{};
 state.history=Array.isArray(state.history)?state.history:[];
+function hadPreStartTest(){return state.history.some(function(h){return h&&h.date>="2026-12-20"&&h.date<"2027-01-04"&&Number(h.ftp)>=50})}
+function config(w){if(w===0&&hadPreStartTest())return {n:2,work:8,p:.88,rest:4,z:60};return SPEC[w]}
 var selected=weekOf(new Date());var view="plan";
 function dateOf(w,d){var x=new Date(START);x.setDate(x.getDate()+w*7+DAY[d]);return x}
 function stamp(x){var y=x.getFullYear(),m=String(x.getMonth()+1).padStart(2,"0"),d=String(x.getDate()).padStart(2,"0");return y+"-"+m+"-"+d}
@@ -107,9 +109,9 @@ function phase(w){return w<4?"Grundlagen":w<8?"Schwelle":w<12?"Intensivierung":"
 function key(w,d){return "w"+w+"d"+d}
 function log(w,d){var k=key(w,d);return state.logs[k]||(state.logs[k]={done:false,rpe:"",note:"",ex:{}})}
 function session(w,d){
- var cfg=SPEC[w],del=!!cfg.deload;
+ var cfg=config(w),del=!!cfg.deload;
  if(d===0){
- if(cfg.test)return {day:0,type:"test",title:w===0?"FTP-Ausgangstest":"FTP-Ramp-Test",dur:"45–60 min",rpe:"6–9",note:"Zwift: integrierten Ramp Test verwenden. Vorher 10–15 Minuten locker fahren, anschließend ausrollen. Nach dem Test den ermittelten FTP-Wert in der App eintragen.",steps:["10–15 Min locker einrollen","In Zwift: Workouts → FTP Tests → Ramp Test (oder gleiches Testprotokoll wie zuvor)","Test gemäß Zwift-Anleitung absolvieren","10 Min locker ausrollen und FTP-Wert hier speichern"]};
+ if(cfg.test)return {day:0,type:"test",title:w===0?"FTP-Ausgangstest (falls noch offen)":"FTP-Ramp-Test",dur:"45–60 min",rpe:"6–9",note:"Zwift: integrierten Ramp Test verwenden. Vorher 10–15 Minuten locker fahren, anschließend ausrollen. Nach dem Test den ermittelten FTP-Wert in der App eintragen.",steps:["10–15 Min locker einrollen","In Zwift: Workouts → FTP Tests → Ramp Test (oder gleiches Testprotokoll wie zuvor)","Test gemäß Zwift-Anleitung absolvieren","10 Min locker ausrollen und FTP-Wert hier speichern"]};
  return {day:0,type:"interval",title:(cfg.n+" × "+cfg.work+" Min · "+Math.round(cfg.p*100)+" % FTP"),dur:(12+cfg.n*(cfg.work+cfg.rest)+10)+" min",rpe:del?"5–6":cfg.p>1?"8":"7–8",note:del?"Entlastungswoche: bewusst niedrige Intensität.":cfg.p>1?"Intensiv, aber nicht all-out. Bei ungewohnter Ermüdung auf Zone 2 wechseln.":"Konstant fahren, nicht höher als vorgegeben. Montag nach hartem HYROX-Kurs bei müden Beinen durch Zone 2 ersetzen.",steps:["12 Min progressiv einrollen (50–70 % FTP)",""+cfg.n+" × "+cfg.work+" Min bei "+pct(cfg.p),"Jeweils "+cfg.rest+" Min locker bei 50 % FTP","10 Min ausrollen (50–35 % FTP)"]};
  }
  if(d===1){
@@ -125,7 +127,7 @@ function session(w,d){
 }
 function barHTML(s){if(s.type==="hyrox"||s.type==="strength"||s.type==="test")return "";
  var p=s.type==="z2"?[.50,.65,.65,.65,.65,.65,.65,.45]:[.5,.6,.7];
- if(s.type==="interval"){var cfg=SPEC[selected];for(var i=0;i<cfg.n;i++){p.push(cfg.p);p.push(.5)}p.push(.45)}
+ if(s.type==="interval"){var cfg=config(selected);for(var i=0;i<cfg.n;i++){p.push(cfg.p);p.push(.5)}p.push(.45)}
  return '<div class="powerbar" role="img" aria-label="Schematische Belastungsabschnitte">'+p.map(function(v){return '<div class="'+(v<.8?"easy":"")+'" style="height:'+Math.max(14,Math.round(v/1.12*100))+'%"></div>'}).join("")+"</div>";
 }
 function prevEx(name,w){for(var wi=w-1;wi>=0;wi--){var x=state.logs[key(wi,1)];if(x&&x.ex&&x.ex[name]&&(x.ex[name].kg||x.ex[name].rep))return x.ex[name]}return null}
@@ -157,11 +159,11 @@ function renderHeader(){
  }else if(next){var ns=session(next.w,next.d);title="Nächste Einheit: "+ns.title;body=DN[next.d]+", "+nice(next.dt)+" · Woche "+(next.w+1);actions='<button class="primary" data-action="jump" data-w="'+next.w+'" data-d="'+next.d+'">Zum Training</button>'}
  else if(today<START){title="Start am 4. Januar 2027";body="Nach dem HYROX zunächst regenerieren. Den ersten FTP-Test erst vollständig erholt fahren.";actions='<button class="primary" data-action="jump" data-w="0" data-d="0">Woche 1 ansehen</button>'}
  else {title="Dein Winterblock";body="16 Wochen Training · Schwerpunkt Rad und Kraft";actions='<button class="primary" data-view="progress">Fortschritt ansehen</button>'}
- if(today<START){title="Start am 4. Januar 2027";body="Bis dahin: Regeneration nach dem HYROX, danach lockere Aktivierung. Zum Start einen FTP-Ramp-Test fahren.";actions='<button class="primary" data-action="jump" data-w="0" data-d="0">Woche 1 ansehen</button>'}
+ if(today<START){title="Start am 4. Januar 2027";body=hadPreStartTest()?"FTP-Ausgangswert erfasst. Am 4. Januar beginnen die strukturierten Intervalle.":"FTP-Test bevorzugt am 29./30. Dezember, alternativ am 4. Januar. Nur vollständig erholt testen.";actions='<button class="primary" data-action="jump" data-w="0" data-d="0">Woche 1 ansehen</button>'}
  document.getElementById("todayPanel").innerHTML='<div class="eyebrow">Nächster Schritt</div><h2>'+esc(title)+'</h2><p class="muted">'+esc(body)+'</p><div class="actions">'+actions+'</div>';
 }
 function renderPlan(){
- selected=Math.max(0,Math.min(15,selected));var cfg=SPEC[selected];
+ selected=Math.max(0,Math.min(15,selected));var cfg=config(selected);
  document.getElementById("weekPrev").disabled=selected===0;document.getElementById("weekNext").disabled=selected===15;
  document.getElementById("weekStrip").innerHTML=SPEC.map(function(x,i){return '<button class="'+(i===selected?"active":"")+'" data-action="week" data-w="'+i+'">W'+(i+1)+'</button>'}).join("");
  document.getElementById("weekPhase").textContent=phase(selected)+(cfg.deload?" · Deload":"");
@@ -195,7 +197,7 @@ function renderSettings(){
 function render(){renderHeader();renderPlan();renderStats();renderSettings()}
 function setView(v){view=v;["plan","progress","settings"].forEach(function(n){document.getElementById("view-"+n).classList.toggle("hide",n!==v)});document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("active",b.dataset.view===v)})}
 function zwo(w,d){
- var s=session(w,d),cfg=SPEC[w],nodes="";
+ var s=session(w,d),cfg=config(w),nodes="";
  if(s.type==="interval"){
  nodes='<Warmup Duration="720" PowerLow="0.50" PowerHigh="0.70"/>'+
  '<IntervalsT Repeat="'+cfg.n+'" OnDuration="'+(cfg.work*60)+'" OffDuration="'+(cfg.rest*60)+'" OnPower="'+cfg.p.toFixed(2)+'" OffPower="0.50"/>'+
