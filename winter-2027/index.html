@@ -99,7 +99,7 @@ var selected=weekOf(new Date());var view="plan";
 function dateOf(w,d){var x=new Date(START);x.setDate(x.getDate()+w*7+DAY[d]);return x}
 function stamp(x){var y=x.getFullYear(),m=String(x.getMonth()+1).padStart(2,"0"),d=String(x.getDate()).padStart(2,"0");return y+"-"+m+"-"+d}
 function nice(x){return x.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})}
-function weekOf(d){var diff=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-START)/86400000);return Math.max(0,Math.min(15,Math.floor(diff/7)))}
+function weekOf(d){var diff=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2027,0,4))/86400000);return Math.max(0,Math.min(15,Math.floor(diff/7)))}
 function esc(s){return String(s===undefined?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function watt(p){return state.ftp?" · "+Math.round(state.ftp*p)+" W":""}
 function pct(p){return Math.round(p*100)+" % FTP"+watt(p)}
@@ -131,7 +131,7 @@ function barHTML(s){if(s.type==="hyrox"||s.type==="strength"||s.type==="test")re
 function prevEx(name,w){for(var wi=w-1;wi>=0;wi--){var x=state.logs[key(wi,1)];if(x&&x.ex&&x.ex[name]&&(x.ex[name].kg||x.ex[name].rep))return x.ex[name]}return null}
 function strengthHTML(w,s,L){return '<h3>Übungsprotokoll</h3><p class="small muted">Gewicht und Wiederholungen bitte nach der Einheit eintragen. Angaben werden lokal gespeichert.</p>'+s.ex.map(function(ex,i){
  var n=ex[0],entry=L.ex[n]||{},p=prevEx(n,w);
- return '<div class="strengthgrid"><div class="exname">'+esc(n)+'<small>'+esc(ex[1])+' · '+esc(ex[2])+'</small><small>'+ (p?"Zuletzt: "+esc(p.kg||"–")+" kg · "+esc(p.rep||"–")+" Wdh.":"Noch kein Vergleichswert")+'</small></div><label>Gewicht (kg)<input type="text" inputmode="decimal" data-ex="'+esc(n)+'" data-what="kg" value="'+esc(entry.kg||"")+'" placeholder="z. B. 60"></label><label>Wdh. / Satz<input type="text" data-ex="'+esc(n)+'" data-what="rep" value="'+esc(entry.rep||"")+'" placeholder="5 / 5 / 5"></label></div>'
+ return '<div class="strengthgrid"><div class="exname">'+esc(n)+'<small>'+esc(ex[1])+' · '+esc(ex[2])+'</small><small>'+ (p?"Zuletzt: "+esc(p.kg||"–")+" kg · "+esc(p.rep||"–")+" Wdh.":"Noch kein Vergleichswert")+'</small></div><label>Gewicht (kg)<input type="text" inputmode="decimal" data-ex="'+esc(n)+'" data-what="kg" data-w="'+w+'" data-d="1" value="'+esc(entry.kg||"")+'" placeholder="z. B. 60"></label><label>Wdh. / Satz<input type="text" data-ex="'+esc(n)+'" data-what="rep" data-w="'+w+'" data-d="1" value="'+esc(entry.rep||"")+'" placeholder="5 / 5 / 5"></label></div>'
  }).join("")}
 function sessionHTML(w,d,open){
  var s=session(w,d),L=log(w,d),k=key(w,d),label=DN[d],date=dateOf(w,d);
