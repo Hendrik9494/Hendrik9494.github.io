@@ -1,0 +1,19 @@
+{
+  "name": "Winter Build 2027 – Rad & Kraft",
+  "short_name": "Winter Build",
+  "description": "16 Wochen Zwift, Kraft und HYROX",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d0f12",
+  "theme_color": "#0d0f12",
+  "lang": "de",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
