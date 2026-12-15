@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0f12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Winter Build">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>Winter Build · Rad + Kraft · 2027</title>
+<style>
+:root{--bg:#0d0f12;--p:#15181d;--p2:#1d2128;--line:#303640;--txt:#f2f5f7;--muted:#a9b0ba;--accent:#d9ff3f;--green:#80d99c;--orange:#f1bf6d;--blue:#8ebdf5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#0a0c0f 0%,#11151b 50%,#0d0f12 100%);color:var(--txt);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.5;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+main{max-width:980px;margin:0 auto;padding:15px 14px 90px}.panel,.session,.mini,.notice{background:var(--p);border:1px solid var(--line);border-radius:18px}.hero{padding:21px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--accent);font-weight:850}h1{font-size:clamp(34px,8vw,57px);line-height:1.0;letter-spacing:-.05em;margin:8px 0 11px}h2{font-size:25px;letter-spacing:-.03em;margin:0}h3{font-size:18px;margin:0 0 9px}.muted{color:var(--muted)}p{margin:7px 0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 13px}.mini{background:var(--p2);border-radius:13px;padding:12px}.mini small{display:block;color:var(--muted);font-size:11px}.mini strong{display:block;font-size:20px;letter-spacing:-.02em}.bar{height:9px;border-radius:20px;background:#30363d;overflow:hidden}.bar>span{display:block;height:100%;background:var(--accent);width:0}.hero .progressmeta{display:flex;justify-content:space-between;font-size:12px;margin:7px 0 2px;color:var(--muted)}button,a.btn{cursor:pointer;background:var(--p2);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-weight:750;font-size:13px;line-height:1.25;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}button:hover,a.btn:hover{border-color:#67717f}button.active,.primary{background:var(--accent);color:#14181a;border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}.tabs{display:flex;gap:8px;margin:14px 0;overflow:auto}.tabs button{flex:1;min-width:100px}.today{padding:16px;margin-top:12px;border-color:#40492d}.today h2{margin:3px 0 6px}.today .actions{margin-top:11px;display:flex;gap:7px;flex-wrap:wrap}.hide{display:none!important}.weeknav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:7px;margin:16px 0}.weekstrip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:4px 2px}.weekstrip button{white-space:nowrap;min-width:54px}.weekhead{display:flex;align-items:flex-end;justify-content:space-between;margin:16px 0 12px;gap:14px}.weekmeta{font-size:12px;text-align:right;color:var(--muted)}.weekoverview{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.jump{border-radius:13px!important;text-align:left!important;display:block!important;min-width:0}.jump small{display:block;color:var(--muted);font-size:11px}.jump b{font-size:13px}.jump.finished{border-color:var(--green)}.session{margin-top:9px;overflow:hidden}.session summary{list-style:none;padding:15px 42px 15px 15px;cursor:pointer;position:relative}.session summary::-webkit-details-marker{display:none}.session summary:after{content:"＋";position:absolute;right:13px;top:17px;font-size:22px;color:var(--accent)}.session[open] summary:after{content:"−"}.session[open] summary{border-bottom:1px solid var(--line)}.session.finished summary{box-shadow:inset 4px 0 0 var(--green)}.tag{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:var(--accent)}.session-title{font-size:19px;font-weight:850;margin:3px 0}.pills{display:flex;flex-wrap:wrap;gap:6px}.pill{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:3px 8px;color:#d9dee4}.sessionbody{padding:15px}.sessionbody ol,.sessionbody ul{padding-left:22px;margin:8px 0 13px}.sessionbody li{margin:8px 0}.accent{color:var(--accent);font-weight:700}.hint{background:#242315;border-left:3px solid var(--orange);border-radius:8px;padding:10px 12px;color:#e3ddc8;font-size:13px;margin:12px 0}.info{background:#1b2731;border-left:3px solid var(--blue);border-radius:8px;padding:9px 11px;font-size:13px;margin:12px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}.sessionlog{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}label{display:block;color:var(--muted);font-size:12px;font-weight:650}input,textarea{width:100%;display:block;padding:10px 11px;border:1px solid #444d58;border-radius:9px;background:#101419;color:var(--txt);font-size:14px;margin:6px 0 9px}textarea{min-height:70px;resize:vertical}.fields{display:grid;grid-template-columns:140px 1fr;gap:10px}.complete{display:flex;align-items:center;gap:9px;color:var(--txt);font-size:14px;font-weight:800;margin-bottom:12px}.complete input{width:19px;height:19px;margin:0;accent-color:var(--accent)}.strengthgrid{display:grid;grid-template-columns:1fr 115px 125px;gap:8px;align-items:end;border-top:1px solid #303740;padding:10px 0}.strengthgrid .exname{font-size:13px;font-weight:750}.strengthgrid small{font-size:11px;color:var(--muted);display:block}.strengthgrid input{margin-bottom:0}.powerbar{display:flex;align-items:end;height:68px;gap:2px;padding:7px 0;border-bottom:1px solid var(--line);margin:7px 0}.powerbar div{min-width:8px;border-radius:3px 3px 0 0;background:var(--accent);opacity:.85;flex:1}.powerbar div.easy{background:#70a6be}.notice{padding:15px;margin-top:11px}.notice b{color:var(--accent)}.notice ul{padding-left:19px;margin:6px 0}.statsgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.section{padding:18px;margin:12px 0}.legend{font-size:11px;color:var(--muted)}.ftpentry{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end}.ftpentry input{margin-bottom:0}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}.plot{width:100%;height:auto}.foot{color:var(--muted);font-size:12px;margin-top:24px}.small{font-size:12px}.target{color:var(--accent)}.settingsrow{display:grid;grid-template-columns:180px 1fr;gap:12px;align-items:center}.settingsrow input{margin:0}.warning{color:#f1dcb8;font-size:12px}
+@media(max-width:680px){.metrics,.weekoverview{grid-template-columns:repeat(2,1fr)}.strengthgrid{grid-template-columns:1fr 1fr}.strengthgrid .exname{grid-column:1/-1}.fields,.statsgrid{grid-template-columns:1fr}.weekhead{align-items:flex-start;flex-direction:column}.weekmeta{text-align:left}.settingsrow{grid-template-columns:1fr}}
+@media(max-width:440px){main{padding:12px 11px 85px}.hero{padding:16px}.metrics .mini strong{font-size:17px}.weeknav{grid-template-columns:1fr 1fr}.weekstrip{grid-column:1/-1;grid-row:1}.tabs button{min-width:85px}.ftpentry{grid-template-columns:1fr 1fr}.ftpentry button{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main>
+<header class="panel hero">
+<div class="eyebrow">Januar – April 2027 · 16 Wochen</div>
+<h1>WINTER<br>BUILD<span style="color:var(--accent)">.</span></h1>
+<p class="muted">Radleistung steigern. Kraft aufbauen. HYROX-Fitness erhalten. Vier feste Einheiten pro Woche – Sonntag ist Ruhetag.</p>
+<div class="metrics">
+ <div class="mini"><small>FTP aktuell</small><strong id="headFTP">–</strong></div>
+ <div class="mini"><small>FTP-Ziel April</small><strong id="headGoal">–</strong></div>
+ <div class="mini"><small>Einheiten</small><strong id="headDone">0 / 64</strong></div>
+ <div class="mini"><small>Wochen</small><strong>16</strong></div>
+</div>
+<div class="bar"><span id="headBar"></span></div>
+<div class="progressmeta"><span>Trainingsfortschritt</span><span id="headPercent">0 %</span></div>
+</header>
+<section class="panel today" id="todayPanel"></section>
+<div class="tabs" role="navigation" aria-label="Ansichten">
+<button data-view="plan" class="active">Trainingsplan</button>
+<button data-view="progress">Fortschritt</button>
+<button data-view="settings">FTP & Infos</button>
+</div>
+<section id="view-plan">
+<div class="weeknav"><button id="weekPrev">←</button><div class="weekstrip" id="weekStrip"></div><button id="weekNext">→</button></div>
+<div class="weekhead"><div><div class="eyebrow" id="weekPhase"></div><h2 id="weekTitle"></h2></div><div class="weekmeta" id="weekRange"></div></div>
+<div class="weekoverview" id="weekOverview"></div>
+<div id="sessionList"></div>
+<div class="notice"><b>Trainingsregel:</b> Wenn die Beine vom HYROX-Kurs am Samstag montags noch schwer sind, ersetze die Intervalle durch 45–60 Minuten lockeres Radfahren. Zwift-Rennen ersetzen die Intervalleinheit und kommen nicht zusätzlich dazu.</div>
+</section>
+<section id="view-progress" class="hide">
+<div class="panel section"><div class="eyebrow">Aprilziel</div><h2>FTP +10 %</h2><p class="muted">Ambitionierter Orientierungswert. Dein erster FTP-Test legt den Ausgangswert fest. Hier kannst du weitere Tests und Fortschritte eintragen.</p><div class="statsgrid"><div class="mini"><small>Start-FTP</small><strong id="firstFTP">–</strong></div><div class="mini"><small>Aktuelle Veränderung</small><strong id="ftpGain">–</strong></div></div></div>
+<div class="panel section"><h3>FTP-Test eintragen</h3><div class="ftpentry"><label>Testdatum<input type="date" id="ftpDate"></label><label>FTP (Watt)<input type="number" id="ftpValue" min="50" max="600" step="1" placeholder="z. B. 220"></label><button class="primary" id="ftpAdd">Speichern</button></div><p class="hint">Nutze für den ersten und letzten Test möglichst das gleiche Zwift-Testprotokoll. Trage anschließend den von Zwift ermittelten FTP-Wert ein.</p><div id="ftpChart"></div><div id="ftpHistory"></div></div>
+<div class="panel section"><h3>Kraftentwicklung</h3><p class="muted">In den Kraft-Einheiten kannst du verwendete Gewichte und Wiederholungen protokollieren. Beim nächsten Training siehst du deine letzte Eingabe als Vergleich.</p><div id="strengthStats"></div></div>
+</section>
+<section id="view-settings" class="hide">
+<div class="panel section">
+<div class="eyebrow">Deine Werte</div><h2>FTP einstellen</h2>
+<p class="muted">Solange du noch keinen FTP-Test absolviert hast, zeigt die App nur Prozentwerte. Sobald du deine FTP einträgst, erscheinen individuelle Wattvorgaben.</p>
+<div class="settingsrow"><label for="ftpInput">Aktuelle FTP (Watt)</label><input id="ftpInput" type="number" min="50" max="600" step="1" placeholder="Nach dem ersten Test eintragen"></div>
+<div class="settingsrow" style="margin-top:12px"><label for="ftpStartInput">Referenz-FTP Januar (Watt)</label><input id="ftpStartInput" type="number" min="50" max="600" step="1" placeholder="Anfangswert"></div>
+<p class="small muted">Änderungen werden auf diesem Gerät gespeichert. Die Trainingswattzahlen und Zwift-Downloads aktualisieren sich automatisch.</p>
+</div>
+<div class="panel section">
+<h3>Zwift-Workouts verwenden</h3>
+<ol><li>Nach dem FTP-Test den Wert oben eintragen.</li><li>Die gewünschte Montag- oder Donnerstagseinheit im Trainingsplan öffnen.</li><li>Auf <b>Zwift-Workout herunterladen</b> klicken. Du erhältst eine <b>.zwo</b>-Datei mit relativen FTP-Vorgaben.</li><li>Die Datei in den Zwift-Workouts-Ordner auf deinem Computer übernehmen und in Zwift unter den eigenen Workouts starten. ERG-Modus aktivieren.</li><li>Für einen FTP-Ramp-Test den bereits in Zwift enthaltenen Test verwenden – kein eigener Export erforderlich.</li></ol>
+<p class="small muted">Die App startet Zwift nicht selbst und synchronisiert keine Fahrten automatisch mit Zwift, COROS oder WHOOP. Eine heruntergeladene .zwo-Datei ist eine Trainingseinheit, keine Live-Verbindung.</p>
+</div>
+<div class="panel section">
+<h3>Wochenrhythmus</h3>
+<table><tr><th>Tag</th><th>Training</th></tr><tr><td>Mo.</td><td>Zwift-Intervalle / FTP-Test</td></tr><tr><td>Di.</td><td>Ruhetag</td></tr><tr><td>Mi.</td><td>Ganzkörperkraft</td></tr><tr><td>Do.</td><td>Zwift Zone 2</td></tr><tr><td>Fr.</td><td>Ruhetag</td></tr><tr><td>Sa.</td><td>HYROX-Kurs</td></tr><tr><td>So.</td><td><b>Ruhetag</b></td></tr></table>
+<p class="hint">Nach dem HYROX vom 13. Dezember und dem kürzlichen Atemwegsinfekt erst wieder voll trainieren, wenn du vollständig erholt bist. Die Woche ab 4. Januar beginnt bewusst mit einer Einstiegseinheit.</p>
+</div>
+<div class="panel section"><h3>Datenspeicherung</h3><p class="small muted">Alle Haken, Trainingsnotizen, FTP-Werte und Kraftprotokolle bleiben lokal im Browser dieses Geräts. Sie werden nicht automatisch zwischen Geräten synchronisiert. Browserdaten löschen kann sie entfernen.</p><button id="backupExport">Daten als JSON sichern</button> <label style="margin-top:12px">Sicherung wiederherstellen<input type="file" id="backupImport" accept="application/json,.json"></label><p class="warning">Beim Import werden die Daten dieser App durch die Sicherung ersetzt.</p></div>
+</section>
+<div class="foot">WINTER BUILD 2027 · Eigenständige Web-App neben dem bisherigen HYROX-Plan · Für iPhone: In Safari öffnen und „Zum Home-Bildschirm“ wählen.</div>
+</main>
+<script>
+(function(){
+"use strict";
+var PREFIX="winterbuild27_";
+var START=new Date(2027,0,4);
+var DAY=[0,2,3,5], DN=["Montag","Mittwoch","Donnerstag","Samstag"];
+var PHASES=["Ankommen & Grundlagen","Sweet Spot & Kraft","Schwellenleistung","FTP-Zwischenstand","VO₂max & Kraft","Aufbau & Belastbarkeit","Leistungsfestigung","Abschlusstest"];
+var SPEC=[
+{test:1,z:60},{n:3,work:8,p:.88,rest:4,z:70},{n:3,work:10,p:.90,rest:4,z:75},
+{n:2,work:8,p:.85,rest:4,z:60,deload:1},
+{n:3,work:10,p:.90,rest:4,z:80},{n:2,work:12,p:.95,rest:5,z:85},{n:3,work:10,p:.95,rest:4,z:90},
+{test:1,z:65,deload:1},{n:5,work:3,p:1.08,rest:3,z:85},{n:4,work:4,p:1.08,rest:4,z:90},
+{n:5,work:4,p:1.10,rest:4,z:90},{n:3,work:6,p:.88,rest:3,z:65,deload:1},
+{n:2,work:15,p:.95,rest:6,z:90},{n:3,work:12,p:.98,rest:5,z:90},{n:2,work:20,p:.95,rest:7,z:90},
+{test:1,z:60,deload:1}
+];
+function load(k,def){try{var v=localStorage.getItem(PREFIX+k);return v===null?def:JSON.parse(v)}catch(e){return def}}
+function save(k,v){try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(e){alert("Speichern nicht möglich. Prüfe deinen Browserspeicher.")}}
+var state=load("state",{ftp:0,ftpStart:0,history:[],logs:{}});
+if(!state||typeof state!=="object")state={ftp:0,ftpStart:0,history:[],logs:{}};
+state.logs=state.logs&&typeof state.logs==="object"?state.logs:{};
+state.history=Array.isArray(state.history)?state.history:[];
+var selected=weekOf(new Date());var view="plan";
+function dateOf(w,d){var x=new Date(START);x.setDate(x.getDate()+w*7+DAY[d]);return x}
+function stamp(x){var y=x.getFullYear(),m=String(x.getMonth()+1).padStart(2,"0"),d=String(x.getDate()).padStart(2,"0");return y+"-"+m+"-"+d}
+function nice(x){return x.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})}
+function weekOf(d){var diff=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-START)/86400000);return Math.max(0,Math.min(15,Math.floor(diff/7)))}
+function esc(s){return String(s===undefined?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function watt(p){return state.ftp?" · "+Math.round(state.ftp*p)+" W":""}
+function pct(p){return Math.round(p*100)+" % FTP"+watt(p)}
+function phase(w){return w<4?"Grundlagen":w<8?"Schwelle":w<12?"Intensivierung":"Konsolidierung"}
+function key(w,d){return "w"+w+"d"+d}
+function log(w,d){var k=key(w,d);return state.logs[k]||(state.logs[k]={done:false,rpe:"",note:"",ex:{}})}
+function session(w,d){
+ var cfg=SPEC[w],del=!!cfg.deload;
+ if(d===0){
+ if(cfg.test)return {day:0,type:"test",title:w===0?"FTP-Ausgangstest":"FTP-Ramp-Test",dur:"45–60 min",rpe:"6–9",note:"Zwift: integrierten Ramp Test verwenden. Vorher 10–15 Minuten locker fahren, anschließend ausrollen. Nach dem Test den ermittelten FTP-Wert in der App eintragen.",steps:["10–15 Min locker einrollen","In Zwift: Workouts → FTP Tests → Ramp Test (oder gleiches Testprotokoll wie zuvor)","Test gemäß Zwift-Anleitung absolvieren","10 Min locker ausrollen und FTP-Wert hier speichern"]};
+ return {day:0,type:"interval",title:(cfg.n+" × "+cfg.work+" Min · "+Math.round(cfg.p*100)+" % FTP"),dur:(12+cfg.n*(cfg.work+cfg.rest)+10)+" min",rpe:del?"5–6":cfg.p>1?"8":"7–8",note:del?"Entlastungswoche: bewusst niedrige Intensität.":cfg.p>1?"Intensiv, aber nicht all-out. Bei ungewohnter Ermüdung auf Zone 2 wechseln.":"Konstant fahren, nicht höher als vorgegeben. Montag nach hartem HYROX-Kurs bei müden Beinen durch Zone 2 ersetzen.",steps:["12 Min progressiv einrollen (50–70 % FTP)",""+cfg.n+" × "+cfg.work+" Min bei "+pct(cfg.p),"Jeweils "+cfg.rest+" Min locker bei 50 % FTP","10 Min ausrollen (50–35 % FTP)"]};
+ }
+ if(d===1){
+ var a=w%2===0;
+ var ex=a?[["Kniebeuge",del?"2×5":"3×5",del?"RPE 5–6":"RPE 7–8"],["Rumänisches Kreuzheben",del?"2×6":"3×6","RPE 7"],["KH-Bankdrücken","3×8","RPE 7–8"],["Langhantelrudern","3×8","RPE 7–8"],["Farmer Carry","3×30–40 m","Saubere Technik"],["Plank","3×40–60 s","Kontrolliert"]]:
+ [["Rumänisches Kreuzheben",del?"2×5":"3×5",del?"RPE 5–6":"RPE 7–8"],["Kniebeuge",del?"2×6":"3×6","RPE 7"],["KH-Schulterdrücken","3×8","RPE 7–8"],["Einarmiges KH-Rudern","3×10/Seite","RPE 7"],["Reverse Lunges",del?"1×6/Bein":"2×8/Bein","Kontrolliert"],["Farmer Carry","3×30–40 m","Ohne Griffversagen"]];
+ return {day:1,type:"strength",title:del?"Ganzkörper · Deload":a?"Kraft A · Kniebeuge":"Kraft B · Hüfte",dur:del?"35–45 min":"55–65 min",rpe:del?"5–6":"7–8",note:"2–3 Wiederholungen in Reserve, keine Sätze bis zum Muskelversagen. Technik vor Gewicht; Kraftprogression nur bei guter Erholung.",ex:ex,steps:["8–10 Min aufwärmen und mobilisieren","Grundübungen mit 2–3 Min Satzpause","Nebentraining mit 60–90 s Satzpause","Keine zusätzlichen schweren Beinübungen vor Samstag"]};
+ }
+ if(d===2){
+ return {day:2,type:"z2",title:"Zwift · Zone 2",dur:cfg.z+" min",rpe:"3–4",note:"Ein Tag nach Kraft bewusst locker. Kein Rennen, keine Sprints. Du solltest noch sprechen können.",steps:["10 Min locker einrollen (45–60 % FTP)",(cfg.z-15)+" Min gleichmäßig bei "+pct(.65),"5 Min locker ausrollen (50–35 % FTP)"]};
+ }
+ return {day:3,type:"hyrox",title:del?"HYROX-Kurs · kontrolliert":"HYROX-Kurs · Technik & Ausdauer",dur:"45–60 min",rpe:del?"6–7":"7–8",note:"Kurs nach Trainerplan. Lauf- und Stationsfitness erhalten, nicht jede Woche maximal belasten. Sonntag bleibt frei.",steps:["10 Min gründlich aufwärmen","HYROX-Kurs regulär absolvieren, aber Belastung steuern","Technik bei Schlitten, Lunges und Wall Balls priorisieren","5–10 Min auslaufen bzw. locker bewegen"]};
+}
+function barHTML(s){if(s.type==="hyrox"||s.type==="strength"||s.type==="test")return "";
+ var p=s.type==="z2"?[.50,.65,.65,.65,.65,.65,.65,.45]:[.5,.6,.7];
+ if(s.type==="interval"){var cfg=SPEC[selected];for(var i=0;i<cfg.n;i++){p.push(cfg.p);p.push(.5)}p.push(.45)}
+ return '<div class="powerbar" role="img" aria-label="Schematische Belastungsabschnitte">'+p.map(function(v){return '<div class="'+(v<.8?"easy":"")+'" style="height:'+Math.max(14,Math.round(v/1.12*100))+'%"></div>'}).join("")+"</div>";
+}
+function prevEx(name,w){for(var wi=w-1;wi>=0;wi--){var x=state.logs[key(wi,1)];if(x&&x.ex&&x.ex[name]&&(x.ex[name].kg||x.ex[name].rep))return x.ex[name]}return null}
+function strengthHTML(w,s,L){return '<h3>Übungsprotokoll</h3><p class="small muted">Gewicht und Wiederholungen bitte nach der Einheit eintragen. Angaben werden lokal gespeichert.</p>'+s.ex.map(function(ex,i){
+ var n=ex[0],entry=L.ex[n]||{},p=prevEx(n,w);
+ return '<div class="strengthgrid"><div class="exname">'+esc(n)+'<small>'+esc(ex[1])+' · '+esc(ex[2])+'</small><small>'+ (p?"Zuletzt: "+esc(p.kg||"–")+" kg · "+esc(p.rep||"–")+" Wdh.":"Noch kein Vergleichswert")+'</small></div><label>Gewicht (kg)<input type="text" inputmode="decimal" data-ex="'+esc(n)+'" data-what="kg" value="'+esc(entry.kg||"")+'" placeholder="z. B. 60"></label><label>Wdh. / Satz<input type="text" data-ex="'+esc(n)+'" data-what="rep" value="'+esc(entry.rep||"")+'" placeholder="5 / 5 / 5"></label></div>'
+ }).join("")}
+function sessionHTML(w,d,open){
+ var s=session(w,d),L=log(w,d),k=key(w,d),label=DN[d],date=dateOf(w,d);
+ var exportButton=(s.type==="interval"||s.type==="z2")?'<button data-action="zwo" data-w="'+w+'" data-d="'+d+'" class="primary">Zwift-Workout herunterladen (.zwo)</button>':"";
+ var extra=s.type==="test"?'<div class="info">Den Zwift-Ramp-Test direkt in Zwift auswählen. Das Testergebnis anschließend unter „Fortschritt“ eintragen.</div>':"";
+ return '<details class="session '+(L.done?"finished":"")+'" id="session-'+k+'" '+(open?"open":"")+'><summary><div class="tag">'+label+' · '+nice(date)+'</div><div class="session-title">'+esc(s.title)+'</div><div class="pills"><span class="pill">'+esc(s.dur)+'</span><span class="pill">RPE '+esc(s.rpe)+'</span><span class="pill">'+(L.done?"✓ Erledigt":(s.type==="z2"?"Grundlage":s.type==="interval"?"Wattintervalle":s.type==="strength"?"Kraft":s.type==="test"?"Leistungstest":"Kurs"))+'</span></div></summary><div class="sessionbody">'+barHTML(s)+'<ol>'+s.steps.map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+'</ol><div class="hint">'+esc(s.note)+'</div>'+extra+'<div class="actions">'+exportButton+'</div><div class="sessionlog"><label class="complete"><input type="checkbox" data-w="'+w+'" data-d="'+d+'" data-field="done" '+(L.done?"checked":"")+'> Einheit abgeschlossen</label><div class="fields"><label>Belastung (RPE 1–10)<input type="number" min="1" max="10" data-w="'+w+'" data-d="'+d+'" data-field="rpe" value="'+esc(L.rpe||"")+'" placeholder="z. B. 7"></label><label>Notiz / tatsächliche Werte<textarea data-w="'+w+'" data-d="'+d+'" data-field="note" placeholder="Wie war die Einheit?">'+esc(L.note||"")+'</textarea></label></div>'+(s.type==="strength"?strengthHTML(w,s,L):"")+'</div></div></details>';
+}
+function renderHeader(){
+ var done=0;for(var w=0;w<16;w++)for(var d=0;d<4;d++)if(log(w,d).done)done++;
+ document.getElementById("headFTP").textContent=state.ftp?state.ftp+" W":"Test offen";
+ document.getElementById("headGoal").textContent=state.ftpStart?Math.round(state.ftpStart*1.1)+" W":"+10 %";
+ document.getElementById("headDone").textContent=done+" / 64";
+ document.getElementById("headBar").style.width=(done/64*100)+"%";
+ document.getElementById("headPercent").textContent=Math.round(done/64*100)+" %";
+ var today=new Date(),date=stamp(today),w=weekOf(today),todayD=-1;
+ for(var d=0;d<4;d++)if(stamp(dateOf(w,d))===date)todayD=d;
+ var next=null;
+ for(var wi=0;wi<16&&!next;wi++)for(var di=0;di<4;di++){var dt=dateOf(wi,di);if(dt>=new Date(today.getFullYear(),today.getMonth(),today.getDate())&&!log(wi,di).done){next={w:wi,d:di,dt:dt};break}}
+ var title="",body="",actions="";
+ if(todayD>=0&&stamp(dateOf(w,todayD))===date){
+  var s=session(w,todayD);title="Heute: "+s.title;body="Woche "+(w+1)+" · "+s.dur+" · "+(log(w,todayD).done?"Bereits erledigt":"Geplante Einheit");
+  actions='<button class="primary" data-action="jump" data-w="'+w+'" data-d="'+todayD+'">Einheit öffnen</button>';
+ }else if(next){var ns=session(next.w,next.d);title="Nächste Einheit: "+ns.title;body=DN[next.d]+", "+nice(next.dt)+" · Woche "+(next.w+1);actions='<button class="primary" data-action="jump" data-w="'+next.w+'" data-d="'+next.d+'">Zum Training</button>'}
+ else if(today<START){title="Start am 4. Januar 2027";body="Nach dem HYROX zunächst regenerieren. Den ersten FTP-Test erst vollständig erholt fahren.";actions='<button class="primary" data-action="jump" data-w="0" data-d="0">Woche 1 ansehen</button>'}
+ else {title="Dein Winterblock";body="16 Wochen Training · Schwerpunkt Rad und Kraft";actions='<button class="primary" data-view="progress">Fortschritt ansehen</button>'}
+ if(today<START){title="Start am 4. Januar 2027";body="Bis dahin: Regeneration nach dem HYROX, danach lockere Aktivierung. Zum Start einen FTP-Ramp-Test fahren.";actions='<button class="primary" data-action="jump" data-w="0" data-d="0">Woche 1 ansehen</button>'}
+ document.getElementById("todayPanel").innerHTML='<div class="eyebrow">Nächster Schritt</div><h2>'+esc(title)+'</h2><p class="muted">'+esc(body)+'</p><div class="actions">'+actions+'</div>';
+}
+function renderPlan(){
+ selected=Math.max(0,Math.min(15,selected));var cfg=SPEC[selected];
+ document.getElementById("weekPrev").disabled=selected===0;document.getElementById("weekNext").disabled=selected===15;
+ document.getElementById("weekStrip").innerHTML=SPEC.map(function(x,i){return '<button class="'+(i===selected?"active":"")+'" data-action="week" data-w="'+i+'">W'+(i+1)+'</button>'}).join("");
+ document.getElementById("weekPhase").textContent=phase(selected)+(cfg.deload?" · Deload":"");
+ document.getElementById("weekTitle").textContent="Woche "+(selected+1)+" · "+(cfg.test?"FTP-Test":cfg.p>1?"Intensiv":"Aufbau");
+ document.getElementById("weekRange").textContent=nice(dateOf(selected,0))+" – "+nice(dateOf(selected,3))+" · 2027";
+ document.getElementById("weekOverview").innerHTML=DN.map(function(n,d){var s=session(selected,d);return '<button class="jump '+(log(selected,d).done?"finished":"")+'" data-action="open" data-d="'+d+'"><small>'+n.slice(0,2)+'. · '+nice(dateOf(selected,d))+'</small><b>'+(log(selected,d).done?"✓ ":"")+esc(s.type==="strength"?"Kraft":s.type==="hyrox"?"HYROX":s.type==="z2"?"Zone 2":s.type==="test"?"FTP-Test":"Intervalle")+'</b></button>'}).join("");
+ document.getElementById("sessionList").innerHTML=DN.map(function(n,d){return sessionHTML(selected,d,false)}).join("");
+ var active=document.querySelector("#weekStrip button.active");if(active)active.scrollIntoView({block:"nearest",inline:"center",behavior:"instant"});
+}
+function renderStats(){
+ var h=state.history.slice().filter(function(x){return x&&Number(x.ftp)>0&&x.date}).sort(function(a,b){return a.date.localeCompare(b.date)});
+ document.getElementById("firstFTP").textContent=state.ftpStart?state.ftpStart+" W":"Noch offen";
+ document.getElementById("ftpGain").textContent=state.ftpStart&&state.ftp?(((state.ftp/state.ftpStart-1)*100)>=0?"+":"")+((state.ftp/state.ftpStart-1)*100).toFixed(1).replace(".",",")+" %":"Noch offen";
+ if(!h.length){document.getElementById("ftpChart").innerHTML='<p class="muted small">Noch keine FTP-Tests eingetragen.</p>';document.getElementById("ftpHistory").innerHTML="";}else{
+ var min=Math.min.apply(null,h.map(function(x){return x.ftp}))*0.9,max=Math.max.apply(null,h.map(function(x){return x.ftp}))*1.12;if(max-min<20)max=min+20;
+ var coords=h.map(function(x,i){return [24+(h.length===1?150:i*300/(h.length-1)),128-((x.ftp-min)/(max-min))*105]});
+ var line=coords.map(function(x){return x.join(",")}).join(" ");
+ var dots=coords.map(function(x,i){return '<circle cx="'+x[0]+'" cy="'+x[1]+'" r="4" fill="#d9ff3f"/><text x="'+x[0]+'" y="'+(x[1]-10)+'" text-anchor="middle" fill="#f2f5f7" font-size="12">'+h[i].ftp+' W</text>'}).join("");
+ document.getElementById("ftpChart").innerHTML='<svg class="plot" viewBox="0 0 350 157" role="img" aria-label="FTP-Verlauf"><line x1="20" y1="134" x2="334" y2="134" stroke="#525961"/><polyline points="'+line+'" stroke="#d9ff3f" fill="none" stroke-width="3"/>'+dots+'</svg>';
+ document.getElementById("ftpHistory").innerHTML='<table><tr><th>Datum</th><th>FTP</th><th></th></tr>'+h.map(function(x){return '<tr><td>'+esc(x.date)+'</td><td>'+esc(x.ftp)+' W</td><td><button data-action="deleteFTP" data-date="'+esc(x.date)+'">Löschen</button></td></tr>'}).join("")+'</table>';
+ }
+ var strength=[["Kniebeuge",[]],["Rumänisches Kreuzheben",[]],["KH-Bankdrücken",[]],["Farmer Carry",[]]];
+ for(var wi=0;wi<16;wi++){var L=state.logs[key(wi,1)];if(!L||!L.ex)continue;strength.forEach(function(a){var v=L.ex[a[0]];if(v&&v.kg)a[1].push({w:wi+1,kg:v.kg})})}
+ document.getElementById("strengthStats").innerHTML='<table><tr><th>Übung</th><th>Zuletzt protokolliert</th></tr>'+strength.map(function(a){var v=a[1].slice(-1)[0];return '<tr><td>'+esc(a[0])+'</td><td>'+(v?esc(v.kg)+" kg (Woche "+v.w+")":"–")+'</td></tr>'}).join("")+'</table>';
+}
+function renderSettings(){
+ document.getElementById("ftpInput").value=state.ftp||"";
+ document.getElementById("ftpStartInput").value=state.ftpStart||"";
+ document.getElementById("ftpDate").value=stamp(new Date());
+}
+function render(){renderHeader();renderPlan();renderStats();renderSettings()}
+function setView(v){view=v;["plan","progress","settings"].forEach(function(n){document.getElementById("view-"+n).classList.toggle("hide",n!==v)});document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("active",b.dataset.view===v)})}
+function zwo(w,d){
+ var s=session(w,d),cfg=SPEC[w],nodes="";
+ if(s.type==="interval"){
+ nodes='<Warmup Duration="720" PowerLow="0.50" PowerHigh="0.70"/>'+
+ '<IntervalsT Repeat="'+cfg.n+'" OnDuration="'+(cfg.work*60)+'" OffDuration="'+(cfg.rest*60)+'" OnPower="'+cfg.p.toFixed(2)+'" OffPower="0.50"/>'+
+ '<Cooldown Duration="600" PowerLow="0.50" PowerHigh="0.35"/>';
+ }else if(s.type==="z2"){
+ nodes='<Warmup Duration="600" PowerLow="0.45" PowerHigh="0.60"/>'+
+ '<SteadyState Duration="'+((cfg.z-15)*60)+'" Power="0.65"/>'+
+ '<Cooldown Duration="300" PowerLow="0.50" PowerHigh="0.35"/>';
+ }else return;
+ var name="Winter Build W"+(w+1)+" "+(d===0?"Intervalle":"Zone 2");
+ var xml='<?xml version="1.0" encoding="UTF-8"?>\n<workout_file>\n<author>Winter Build 2027</author>\n<name>'+name+'</name>\n<description>Strukturierte Einheit. Wattzahlen beziehen sich auf die in Zwift eingestellte FTP.</description>\n<sportType>bike</sportType>\n<tags><tag name="FTP"/><tag name="WINTER"/></tags>\n<workout>\n'+nodes+'\n</workout>\n</workout_file>';
+ var blob=new Blob([xml],{type:"application/xml;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Winter-Build-W"+String(w+1).padStart(2,"0")+(d===0?"-Intervalle":"-Zone2")+".zwo";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},2000);
+}
+function downloadJson(){
+ var blob=new Blob([JSON.stringify({app:"winterbuild27",version:1,state:state},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Winter-Build-Sicherung-"+stamp(new Date())+".json";a.click();setTimeout(function(){URL.revokeObjectURL(url)},2000);
+}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ if(b.id==="weekPrev"){selected--;renderPlan();return}
+ if(b.id==="weekNext"){selected++;renderPlan();return}
+ if(b.id==="ftpAdd"){
+ var f=Number(document.getElementById("ftpValue").value),dt=document.getElementById("ftpDate").value;
+ if(!dt||!Number.isFinite(f)||f<50||f>600){alert("Bitte ein gültiges Datum und eine FTP von 50–600 Watt eingeben.");return}
+ state.history=state.history.filter(function(x){return x.date!==dt});state.history.push({date:dt,ftp:f});state.history.sort(function(a,b){return a.date.localeCompare(b.date)});if(!state.ftpStart)state.ftpStart=f;state.ftp=f;save("state",state);render();setView("progress");return;
+ }
+ if(b.id==="backupExport"){downloadJson();return}
+ if(b.dataset.view){setView(b.dataset.view);return}
+ var a=b.dataset.action,wi=Number(b.dataset.w),di=Number(b.dataset.d);
+ if(a==="week"){selected=wi;renderPlan();return}
+ if(a==="open"){var el=document.getElementById("session-"+key(selected,di));el.open=!el.open;el.scrollIntoView({block:"start",behavior:"smooth"});return}
+ if(a==="jump"){selected=wi;renderPlan();setView("plan");var item=document.getElementById("session-"+key(wi,di));item.open=true;item.scrollIntoView({block:"start",behavior:"smooth"});return}
+ if(a==="zwo"){zwo(wi,di);return}
+ if(a==="deleteFTP"){var dt=b.dataset.date;if(confirm("Diesen FTP-Test löschen?")){state.history=state.history.filter(function(x){return x.date!==dt});save("state",state);renderStats()}return}
+});
+document.addEventListener("change",function(e){
+ var el=e.target;
+ if(el.id==="ftpInput"){var v=Number(el.value);state.ftp=v>=50&&v<=600?v:0;save("state",state);render();setView("settings");return}
+ if(el.id==="ftpStartInput"){var v2=Number(el.value);state.ftpStart=v2>=50&&v2<=600?v2:0;save("state",state);render();setView("settings");return}
+ if(el.id==="backupImport"){
+  var file=el.files&&el.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(){try{var o=JSON.parse(reader.result);if(o.app!=="winterbuild27"||!o.state||typeof o.state!=="object")throw new Error("Ungültiges Format");if(confirm("Aktuelle Winter-Build-Daten durch diese Sicherung ersetzen?")){state=o.state;state.logs=state.logs||{};state.history=state.history||[];save("state",state);render();setView("settings")}}catch(x){alert("Import fehlgeschlagen: "+x.message)}};reader.readAsText(file);return;
+ }
+ var d=el.dataset;if(d.w===undefined||d.d===undefined)return;var w=Number(d.w),j=Number(d.d),L=log(w,j);
+ if(d.field){L[d.field]=d.field==="done"?el.checked:el.value}
+ if(d.ex){L.ex=L.ex||{};L.ex[d.ex]=L.ex[d.ex]||{};L.ex[d.ex][d.what]=el.value}
+ save("state",state);
+ if(d.field==="done"){renderHeader();var open=document.querySelector("#session-"+key(w,j));if(open){var h=open.querySelector(".sessionlog");open.classList.toggle("finished",L.done);open.querySelector(".pill:last-child").textContent=L.done?"✓ Erledigt":session(w,j).type==="z2"?"Grundlage":session(w,j).type==="strength"?"Kraft":"Training"}renderStats();var item=document.querySelector('.jump[data-d="'+j+'"]');if(item)item.classList.toggle("finished",L.done)}
+});
+document.getElementById("ftpDate").value=stamp(new Date());render();setView("plan");
+if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})});
+})();
+</script>
+</body>
+</html>
