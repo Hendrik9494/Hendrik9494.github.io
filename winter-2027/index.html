@@ -23,7 +23,7 @@ main{max-width:980px;margin:0 auto;padding:15px 14px 90px}.panel,.session,.mini,
 <header class="panel hero">
 <div class="eyebrow">Januar – April 2027 · 16 Wochen</div>
 <h1>WINTER<br>BUILD<span style="color:var(--accent)">.</span></h1>
-<p class="muted">Radleistung steigern. Kraft aufbauen. HYROX-Fitness erhalten. Vier feste Einheiten pro Woche – Sonntag ist Ruhetag.</p>
+<p class="muted">Radleistung steigern. Kraft aufbauen. HYROX-Fitness erhalten. Vier feste Einheiten pro Woche – Sonntag ist Ruhetag.</p><p class="small" style="color:var(--green)">FTP-Ausgangstest 28.12.2026: 225 Watt · 2,81 W/kg bei 80 kg</p>
 <div class="metrics">
  <div class="mini"><small>FTP aktuell</small><strong id="headFTP">–</strong></div>
  <div class="mini"><small>FTP-Ziel April</small><strong id="headGoal">–</strong></div>
@@ -48,13 +48,13 @@ main{max-width:980px;margin:0 auto;padding:15px 14px 90px}.panel,.session,.mini,
 </section>
 <section id="view-progress" class="hide">
 <div class="panel section"><div class="eyebrow">Aprilziel</div><h2>FTP +10 %</h2><p class="muted">Ambitionierter Orientierungswert. Dein erster FTP-Test legt den Ausgangswert fest. Hier kannst du weitere Tests und Fortschritte eintragen.</p><div class="statsgrid"><div class="mini"><small>Start-FTP</small><strong id="firstFTP">–</strong></div><div class="mini"><small>Aktuelle Veränderung</small><strong id="ftpGain">–</strong></div></div></div>
-<div class="panel section"><h3>FTP-Test eintragen</h3><div class="info"><b>Idealer Testtermin: 29. oder 30. Dezember 2026.</b> Trägst du das Testergebnis mit diesem Datum ein, wird die Einheit am Montag, 4. Januar, automatisch zu einem lockeren Einstieg mit <b>2 × 8 Minuten bei 88 % FTP</b>. Falls du erst am 4. Januar testest, bleibt dort der Zwift-Ramp-Test stehen. Den 3. Januar halten wir nach Möglichkeit als Ruhetag frei.</div><div class="ftpentry"><label>Testdatum<input type="date" id="ftpDate"></label><label>FTP (Watt)<input type="number" id="ftpValue" min="50" max="600" step="1" placeholder="z. B. 220"></label><button class="primary" id="ftpAdd">Speichern</button></div><p class="hint">Nutze für den ersten und letzten Test möglichst das gleiche Zwift-Testprotokoll. Trage anschließend den von Zwift ermittelten FTP-Wert ein.</p><div id="ftpChart"></div><div id="ftpHistory"></div></div>
+<div class="panel section"><h3>FTP-Test eintragen</h3><div class="info"><b>Ausgangstest geschafft:</b> 28.12.2026 · 225 Watt FTP. Die App hat den Wert gespeichert und plant für Montag, 4. Januar, <b>2 × 8 Minuten bei 88 % FTP (198 W)</b> statt eines erneuten Tests. Der Sonntag bleibt Ruhetag.</div><div class="ftpentry"><label>Testdatum<input type="date" id="ftpDate"></label><label>FTP (Watt)<input type="number" id="ftpValue" min="50" max="600" step="1" placeholder="z. B. 220"></label><button class="primary" id="ftpAdd">Speichern</button></div><p class="hint">Nutze für den ersten und letzten Test möglichst das gleiche Zwift-Testprotokoll. Trage anschließend den von Zwift ermittelten FTP-Wert ein.</p><div id="ftpChart"></div><div id="ftpHistory"></div></div>
 <div class="panel section"><h3>Kraftentwicklung</h3><p class="muted">In den Kraft-Einheiten kannst du verwendete Gewichte und Wiederholungen protokollieren. Beim nächsten Training siehst du deine letzte Eingabe als Vergleich.</p><div id="strengthStats"></div></div>
 </section>
 <section id="view-settings" class="hide">
 <div class="panel section">
 <div class="eyebrow">Deine Werte</div><h2>FTP einstellen</h2>
-<p class="muted">Solange du noch keinen FTP-Test absolviert hast, zeigt die App nur Prozentwerte. Sobald du deine FTP einträgst, erscheinen individuelle Wattvorgaben.</p><div class="info">Teste bevorzugt am <b>29./30.12.2026</b>, wenn du vollständig erholt bist. Trage unter „Fortschritt“ das echte Testdatum und den FTP-Wert ein. Dadurch startet Woche 1 am 04.01. mit einem strukturierten Einstieg statt einem zweiten FTP-Test. Alternativ bleibt der Test am 04.01. geplant.</div>
+<p class="muted">Dein FTP-Ramp-Test vom 28.12.2026 ergab 225 Watt. Der Wert ist als Januar-Ausgangswert hinterlegt. Bei einem neuen Test kannst du ihn hier anpassen; die Wattvorgaben aktualisieren sich automatisch.</p><div class="info"><b>FTP-Test bereits am 28.12.2026 abgeschlossen.</b> Die Woche ab 04.01. beginnt deshalb mit einem leichten Intervalltraining. Bei einer erneuten FTP-Messung kannst du den Wert unter „Fortschritt“ aktualisieren.</div>
 <div class="settingsrow"><label for="ftpInput">Aktuelle FTP (Watt)</label><input id="ftpInput" type="number" min="50" max="600" step="1" placeholder="Nach dem ersten Test eintragen"></div>
 <div class="settingsrow" style="margin-top:12px"><label for="ftpStartInput">Referenz-FTP Januar (Watt)</label><input id="ftpStartInput" type="number" min="50" max="600" step="1" placeholder="Anfangswert"></div>
 <p class="small muted">Änderungen werden auf diesem Gerät gespeichert. Die Trainingswattzahlen und Zwift-Downloads aktualisieren sich automatisch.</p>
@@ -95,6 +95,16 @@ var state=load("state",{ftp:0,ftpStart:0,history:[],logs:{}});
 if(!state||typeof state!=="object")state={ftp:0,ftpStart:0,history:[],logs:{}};
 state.logs=state.logs&&typeof state.logs==="object"?state.logs:{};
 state.history=Array.isArray(state.history)?state.history:[];
+/* Confirmed Zwift ramp-test baseline recorded through COROS on 2026-12-28.
+   Seed only if this installation does not yet have another FTP result. */
+if(state.history.length===0 &&
+   (!state.ftp||Number(state.ftp)===225) &&
+   (!state.ftpStart||Number(state.ftpStart)===225)){
+ state.ftp=225;
+ state.ftpStart=225;
+ state.history.push({date:"2026-12-28",ftp:225});
+ save("state",state);
+}
 function hadPreStartTest(){return state.history.some(function(h){return h&&h.date>="2026-12-20"&&h.date<"2027-01-04"&&Number(h.ftp)>=50})}
 function config(w){if(w===0&&hadPreStartTest())return {n:2,work:8,p:.88,rest:4,z:60};return SPEC[w]}
 var selected=weekOf(new Date());var view="plan";
@@ -159,7 +169,7 @@ function renderHeader(){
  }else if(next){var ns=session(next.w,next.d);title="Nächste Einheit: "+ns.title;body=DN[next.d]+", "+nice(next.dt)+" · Woche "+(next.w+1);actions='<button class="primary" data-action="jump" data-w="'+next.w+'" data-d="'+next.d+'">Zum Training</button>'}
  else if(today<START){title="Start am 4. Januar 2027";body="Nach dem HYROX zunächst regenerieren. Den ersten FTP-Test erst vollständig erholt fahren.";actions='<button class="primary" data-action="jump" data-w="0" data-d="0">Woche 1 ansehen</button>'}
  else {title="Dein Winterblock";body="16 Wochen Training · Schwerpunkt Rad und Kraft";actions='<button class="primary" data-view="progress">Fortschritt ansehen</button>'}
- if(today<START){title="Start am 4. Januar 2027";body=hadPreStartTest()?"FTP-Ausgangswert erfasst. Am 4. Januar beginnen die strukturierten Intervalle.":"FTP-Test bevorzugt am 29./30. Dezember, alternativ am 4. Januar. Nur vollständig erholt testen.";actions='<button class="primary" data-action="jump" data-w="0" data-d="0">Woche 1 ansehen</button>'}
+ if(today<START){title="Start am 4. Januar 2027";body=hadPreStartTest()?"FTP-Test abgeschlossen (225 W am 28.12.). Am 4. Januar beginnen die strukturierten Intervalle.":"Ausgangs-FTP testen, bevor die intensiven Intervalle beginnen.";actions='<button class="primary" data-action="jump" data-w="0" data-d="0">Woche 1 ansehen</button>'}
  document.getElementById("todayPanel").innerHTML='<div class="eyebrow">Nächster Schritt</div><h2>'+esc(title)+'</h2><p class="muted">'+esc(body)+'</p><div class="actions">'+actions+'</div>';
 }
 function renderPlan(){
